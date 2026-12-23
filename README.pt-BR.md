@@ -321,10 +321,14 @@ perguntas de encaminhamento, 3 rodadas cada, mesmo modelo e mesmo juiz ([antes](
 
 ---
 
-## Uso de IA no desenvolvimento
+## Como foi feito
+Fiz este agente com o **Claude Code** como par de programação, em passos pequenos e com testes. Discuti as
+alternativas com ele, e as escolhas finais foram minhas, entre elas:
 
-Desenvolvido com o **Claude Code** como par de programação: análise inicial dos dados, discussão das decisões de
-arquitetura, implementação incremental com testes e revisão das conversas geradas. As decisões e a validação final
-foram minhas; os commits coassinados registram essa colaboração.
+- **Preços, parcelas e prazos calculados em código:** o LLM chama uma ferramenta em vez de fazer a conta.
+- **Ferramentas em vez de RAG vetorial:** com um único manual curto, buscar a seção inteira é mais previsível.
+- **Dados do pedido só com o contato do dono:** a regra de privacidade fica no código, não no prompt.
+- **Checagens finais antes de o cliente ver a resposta:** a avaliação pegou um protocolo inventado, e só regras
+  no prompt não bastaram.
 
 <sub>Projeto criado como desafio técnico de AI Engineering. Dados e loja fictícios.</sub>

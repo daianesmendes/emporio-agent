@@ -320,10 +320,14 @@ hand-off cases, 3 runs each, same model and judge ([before](evals/resultados/enc
 
 ---
 
-## Use of AI in development
+## How it was built
+I built this agent with **Claude Code** as a pair programmer, in small steps with tests. I discussed the
+alternatives with it, and the final choices were mine, among them:
 
-Built with **Claude Code** as a pair programmer: initial data analysis, discussion of architecture decisions,
-incremental implementation with tests, and review of the generated conversations. The decisions and final validation
-were mine; the co-authored commits record this collaboration.
+- **Prices, installments and deadlines computed in code:** the LLM calls a tool instead of doing the math.
+- **Tools instead of vector RAG:** with a single short manual, looking up whole sections is more predictable.
+- **Order details only with the owner's contact:** the privacy rule lives in code, not in the prompt.
+- **Final checks before the customer sees the answer:** the evaluation caught an invented ticket number, and
+  prompt rules alone were not enough.
 
 <sub>Project created as an AI Engineering technical challenge. Store and data are fictional.</sub>
