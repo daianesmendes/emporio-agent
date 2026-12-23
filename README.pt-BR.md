@@ -145,7 +145,7 @@ resposta final (máximo de 4 rodadas). Antes de chegar ao cliente, a resposta pa
 ## Decisões técnicas
 
 **Ferramentas em vez de RAG vetorial ou agente de SQL.** Dados estruturados ficam atrás de ferramentas com parâmetros
-fechados: o LLM nunca lembra um preço nem faz conta, e a regra de privacidade fica no código, não no prompt. O manual
+fechados: o LLM busca nelas os preços e as contas prontas, e a regra de privacidade fica no código, não no prompt. O manual
 (~11 mil caracteres, 10 seções) é servido por seção via um `enum` de tópicos — determinístico e sem risco de um chunk
 cortar uma tabela. Com dezenas de documentos, eu passaria para busca híbrida com reranking.
 

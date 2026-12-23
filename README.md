@@ -146,8 +146,8 @@ the final answer (at most 4 rounds). Before it reaches the customer, the answer 
 
 ## Technical decisions
 
-**Tools instead of vector RAG or a SQL agent.** Structured data sits behind tools with fixed parameters: the LLM never
-recalls a price or does math, and the privacy rule lives in code, not in the prompt. The manual (~11k characters,
+**Tools instead of vector RAG or a SQL agent.** Structured data sits behind tools with fixed parameters: the LLM looks
+up prices and gets the math from them, and the privacy rule lives in code, not in the prompt. The manual (~11k characters,
 10 sections) is served by section through an `enum` of topics — deterministic, with no risk of a chunk splitting a
 table. With dozens of documents, I would move to hybrid search with reranking.
 
